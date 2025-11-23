@@ -111,7 +111,7 @@ export const getAllFacilities = () => {
     type: 'Mining' as const,
     country: m.countryName,
     countryCode: m.country,
-    capacity: `${m.nameplateCapacity.value.toLocaleString()} ${m.nameplateCapacity.unit}`,
+    capacity: `${m.nameplateCapacity.value.toLocaleString('en-US')} ${m.nameplateCapacity.unit}`,
     utilization: m.utilizationRate ?? 'Under Construction',
     status: m.status === 'operational' ? 'active' as const : 
             m.status === 'under_construction' ? 'construction' as const : 
@@ -124,7 +124,7 @@ export const getAllFacilities = () => {
     type: 'Processing' as const,
     country: p.countryName,
     countryCode: p.country,
-    capacity: `${p.outputProduct.capacity.toLocaleString()} ${p.outputProduct.unit}`,
+    capacity: `${p.outputProduct.capacity.toLocaleString('en-US')} ${p.outputProduct.unit}`,
     utilization: p.utilizationRate ?? 'N/A',
     status: p.status === 'operational' ? 'active' as const : 'caution' as const
   }));

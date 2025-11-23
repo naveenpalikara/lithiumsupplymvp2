@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { X, RefreshCw, ChevronLeft } from "lucide-react"
+import { X, ChevronLeft } from "lucide-react"
 
 interface ActivityItem {
   id: string
@@ -65,10 +65,6 @@ export function ActivityFeed() {
         ? activityItems.filter((item) => item.type === "alert")
         : activityItems.filter((item) => item.type !== "alert")
 
-  const handleRefresh = () => {
-    setLastRefresh(new Date())
-  }
-
   return (
     <>
       {/* Toggle button when collapsed */}
@@ -119,16 +115,9 @@ export function ActivityFeed() {
           </div>
         </div>
 
-        {/* Refresh indicator */}
+        {/* Last viewed indicator */}
         <div className="flex-shrink-0 px-4 py-2 bg-slate-800/50 flex items-center justify-between text-xs text-slate-400">
-          <span>Last updated: {lastRefresh.toLocaleTimeString()}</span>
-          <button
-            onClick={handleRefresh}
-            className="text-slate-400 hover:text-slate-300 transition-colors"
-            aria-label="Refresh activity"
-          >
-            <RefreshCw className="w-4 h-4" />
-          </button>
+          <span>Last viewed: {lastRefresh.toLocaleTimeString()}</span>
         </div>
 
         {/* Activity Items - Scrollable */}
@@ -167,9 +156,6 @@ export function ActivityFeed() {
                         <div>
                           <span className="font-semibold text-slate-300">Status:</span> Active
                         </div>
-                        <button className="mt-2 w-full px-2 py-1 bg-blue-600/20 hover:bg-blue-600/30 text-blue-400 text-xs rounded transition-colors">
-                          View Details
-                        </button>
                       </div>
                     </div>
                   )}

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useMemo } from "react"
-import { ChevronUp, ChevronDown, Eye, Download } from "lucide-react"
+import { ChevronUp, ChevronDown, Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { getAllFacilities } from "@/lib/data/supply-chain-data"
@@ -226,8 +226,7 @@ export function OperationsTable() {
                     <SortIcon field="capacity" />
                   </div>
                 </th>
-                <th
-                  className="px-4 py-3 text-left text-sm font-semibold text-foreground cursor-pointer hover:text-primary transition-colors"
+                <th className="px-4 py-3 text-left text-sm font-semibold text-foreground cursor-pointer hover:text-primary transition-colors"
                   onClick={() => handleSort("utilization")}
                 >
                   <div className="flex items-center gap-2">
@@ -235,7 +234,6 @@ export function OperationsTable() {
                     <SortIcon field="utilization" />
                   </div>
                 </th>
-                <th className="px-4 py-3 text-center text-sm font-semibold text-foreground w-12">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -277,11 +275,6 @@ export function OperationsTable() {
                         {facility.utilization}
                       </span>
                     )}
-                  </td>
-                  <td className="px-4 py-3 text-center">
-                    <button className="inline-flex items-center justify-center p-1.5 rounded hover:bg-primary/20 text-primary transition-colors">
-                      <Eye className="w-4 h-4" />
-                    </button>
                   </td>
                 </tr>
               ))}
